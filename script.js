@@ -19,15 +19,8 @@ const portfolioItems = [
   { title: "Projeto 6", category: "Vlog Edit", videoUrl: "", cover: "" },
 ];
 
-/** Estatísticas exibidas na seção "Sobre mim". */
-const statsItems = [
-  { number: "1+", label: "Ano de Experiência" },
-  { number: "10+", label: "Projetos Editados" },
-  { number: "3+", label: "Criadores Atendidos" },
-];
-
 /** Criadores/canais com quem já trabalhou. Edite os nomes livremente. */
-const clientItems = ["Criador 1", "Criador 2", "Criador 3"];
+const clientItems = ["EDIÇÃO DINÂMICA", " CONTEÚDO PARA REDES SOCIAIS", "FOCO EM RETENÇÃO"];
 
 /** Redes sociais exibidas na seção de contato e no rodapé. */
 const socialLinks = [
@@ -100,20 +93,6 @@ function renderPortfolio() {
     .join("");
 }
 
-function renderStats() {
-  const grid = document.getElementById("statsGrid");
-  grid.innerHTML = statsItems
-    .map(
-      (stat) => `
-        <div class="stat-card">
-          <span class="stat-number">${stat.number}</span>
-          <span class="stat-label">${stat.label}</span>
-        </div>
-      `
-    )
-    .join("");
-}
-
 function renderClients() {
   const grid = document.getElementById("clientsGrid");
   grid.innerHTML = clientItems
@@ -173,7 +152,7 @@ function setupBackToTop() {
 
 function setupRevealOnScroll() {
   const targets = document.querySelectorAll(
-    ".portfolio-card, .stat-card, .client-card, .section-head, .about-photo, .about-text"
+    ".portfolio-card, .client-card, .section-head, .about-photo, .about-text"
   );
   targets.forEach((el) => el.classList.add("reveal"));
 
@@ -202,7 +181,6 @@ function setupFooterYear() {
 
 document.addEventListener("DOMContentLoaded", () => {
   renderPortfolio();
-  renderStats();
   renderClients();
   renderSocials();
   setupHeaderScroll();

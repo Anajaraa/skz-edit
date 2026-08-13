@@ -475,34 +475,6 @@ a {
   margin: 20px 0 36px;
 }
 
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
-
-.stat-card {
-  background: var(--card);
-  border: 1px solid var(--card-border);
-  border-radius: var(--radius);
-  padding: 24px 16px;
-  text-align: center;
-}
-
-.stat-number {
-  display: block;
-  font-size: 2rem;
-  font-weight: 800;
-  color: var(--accent);
-}
-
-.stat-label {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
 /* ==========================================================================
    CLIENTES
    ========================================================================== */
@@ -715,8 +687,7 @@ a {
 
 @media (max-width: 560px) {
   .portfolio-grid,
-  .clients-grid,
-  .stats {
+  .clients-grid {
     grid-template-columns: 1fr;
   }
 
