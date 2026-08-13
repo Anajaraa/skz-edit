@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skz| Edit — Editor de Vídeo</title>
+  <meta name="description" content="Portfólio de Skz| Edit — edição dinâmica, motion graphics e storytelling para criadores de conteúdo." />
+  <link rel="icon" href="icon.png" type="image/png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="#topo" class="logo">
+        <img src="icon.png" alt="Skz| Edit" class="logo-img" />
+        <span>SKZ<span class="accent">|</span> EDIT</span>
+      </a>
+
+      <nav class="nav" id="nav">
+        <a href="#topo">Início</a>
+        <a href="#trabalhos">Trabalhos</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato">Contato</a>
+      </nav>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="topo">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-content">
+      <div class="hero-avatar">
+        <img src="icon.png" alt="Foto de perfil de Skz| Edit" />
+      </div>
+      <p class="eyebrow">EDITOR DE VÍDEO</p>
+      <h1 class="hero-title">
+        <span>SKZ<span class="accent">|</span></span>
+        <span class="accent-line">EDIT</span>
+      </h1>
+      <p class="hero-subtitle">
+        Motion &amp; storytelling para criadores de conteúdo. Edição dinâmica,
+        motion graphics e ritmo que prende a atenção do início ao fim.
+      </p>
+      <div class="hero-actions">
+        <a href="#trabalhos" class="btn btn-primary">
+          <span class="play-icon">▶</span> Ver Trabalhos
+        </a>
+        <a href="#contato" class="btn btn-secondary">Falar sobre Projeto</a>
+      </div>
+    </div>
+
+    <div class="scroll-hint" aria-hidden="true"></div>
+  </section>
+
+  <!-- TRABALHOS / PORTFÓLIO -->
+  <section class="section" id="trabalhos">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">PORTFÓLIO</p>
+          <h2 class="section-title">TRABALHOS</h2>
+        </div>
+        <p class="section-desc">
+          Uma seleção de edições feitas para criadores de conteúdo.
+          Clique para assistir ao vídeo.
+        </p>
+      </div>
+
+      <div class="portfolio-grid" id="portfolioGrid">
+        <!-- Itens gerados via JavaScript (ver script.js -> portfolioItems) -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE MIM -->
+  <section class="section section-alt" id="sobre">
+    <div class="container about-grid">
+      <div class="about-photo">
+        <img src="icon.png" alt="Foto de Skz| Edit" />
+      </div>
+
+      <div class="about-text">
+        <p class="eyebrow">SOBRE MIM</p>
+        <h2 class="section-title">QUEM SOU</h2>
+        <p class="about-desc">
+          Sou editor de vídeo com foco na produção de conteúdo para criadores
+          e YouTubers. Trabalho com edição dinâmica, motion graphics e
+          storytelling visual — transformo gravações brutas em vídeos que
+          prendem a atenção e transmitem a identidade do criador.
+        </p>
+
+        <div class="stats" id="statsGrid">
+          <!-- Estatísticas geradas via JavaScript (ver script.js -> statsItems) -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JÁ TRABALHEI COM -->
+  <section class="section" id="clientes">
+    <div class="container">
+      <div class="section-head center">
+        <p class="eyebrow">CRIADORES</p>
+        <h2 class="section-title">JÁ TRABALHEI COM</h2>
+      </div>
+
+      <div class="clients-grid" id="clientsGrid">
+        <!-- Itens gerados via JavaScript (ver script.js -> clientItems) -->
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="section contact" id="contato">
+    <div class="container">
+      <p class="eyebrow">VAMOS CONVERSAR</p>
+      <h2 class="section-title">CONTATO</h2>
+      <p class="contact-desc">
+        Tem um projeto em mente? Me chama nas redes e vamos transformar
+        suas ideias em vídeo.
+      </p>
+
+      <div class="social-grid" id="socialGrid">
+        <!-- Itens gerados via JavaScript (ver script.js -> socialLinks) -->
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="#topo" class="logo footer-logo">
+        <img src="icon.png" alt="Skz| Edit" class="logo-img" />
+        <span>SKZ<span class="accent">|</span> EDIT</span>
+      </a>
+
+      <div class="footer-meta">
+        <p>© <span id="year"></span> Skz| Edit. Todos os direitos reservados.</p>
+        <p>
+          Desenvolvido por
+          <a href="https://github.com/Anajaraa" target="_blank" rel="noopener noreferrer">Anajara Lucas</a>
+          — 2026
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#contato" class="back-to-top" id="backToTop" aria-label="Voltar ao topo">↑</a>
+
+  <script src="script.js"></script>
+</body>
+</html>
