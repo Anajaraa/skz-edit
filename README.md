@@ -43,20 +43,22 @@ Para cada projeto, preencha:
 - **`title`** — nome do vídeo/projeto (aparece no card).
 - **`category`** — rótulo pequeno acima do título (ex: `"Motion Graphics"`, `"Storytelling"`, `"Short-Form"`).
 - **`videoUrl`** — link do vídeo (YouTube, TikTok, etc). Enquanto estiver vazio (`""`), o card aparece como **"Em breve"** e não é clicável.
-- **`cover`** — caminho ou URL da imagem de capa do vídeo. Enquanto estiver vazio (`""`), o card mostra um ícone de play como placeholder.
+- **`cover`** — caminho ou URL da imagem de capa do vídeo. Pode deixar vazio (`""`):
+  - Se `videoUrl` for um link do **YouTube**, a miniatura oficial do vídeo é usada automaticamente (sem precisar de arquivo de imagem).
+  - Caso contrário, o card mostra um ícone de play como placeholder.
 
-Exemplo já preenchido:
+Exemplo já preenchido (miniatura automática do YouTube):
 
 ```js
 {
   title: "Gameplay Edit",
   category: "Edição Dinâmica",
   videoUrl: "https://www.youtube.com/watch?v=XXXXXXX",
-  cover: "capas/gameplay-edit.jpg",
+  cover: "",
 }
 ```
 
-Se for usar imagens locais de capa, crie uma pasta (por exemplo `capas/`) dentro de `portfolioskz/`, coloque as imagens lá e referencie o caminho relativo no campo `cover`.
+Se quiser usar uma capa própria em vez da miniatura automática, basta preencher `cover` com o caminho da imagem. Para imagens locais, crie uma pasta (por exemplo `capas/`) dentro de `portfolioskz/`, coloque as imagens lá e referencie o caminho relativo no campo `cover` — esse valor sempre tem prioridade sobre a miniatura automática.
 
 Para adicionar mais projetos, basta copiar um item do array e colar dentro dos colchetes `[ ]`. Não há limite de quantidade — o grid se ajusta automaticamente.
 
@@ -64,7 +66,6 @@ Para adicionar mais projetos, basta copiar um item do array e colar dentro dos c
 
 Ainda no `script.js`:
 
-- **`statsItems`** — números exibidos em "Sobre mim" (ex: anos de experiência, projetos editados).
 - **`clientItems`** — nomes exibidos em "Já trabalhei com".
 - **`socialLinks`** — links das redes sociais exibidos em "Contato" e no rodapé. Os ícones disponíveis são `"x"`, `"instagram"`, `"tiktok"` e `"youtube"`.
 

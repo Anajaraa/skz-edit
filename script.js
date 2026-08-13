@@ -8,15 +8,16 @@
  * - title: nome do projeto/vídeo
  * - category: rótulo pequeno acima do título (ex: "Edição Dinâmica")
  * - videoUrl: link do vídeo (YouTube, etc). Deixe "" para marcar como "Em breve".
- * - cover: caminho/URL da imagem de capa. Deixe "" para usar um placeholder.
+ * - cover: caminho/URL da imagem de capa. Deixe "" para usar a miniatura automática
+ *   do YouTube (quando videoUrl for um link do YouTube) ou um placeholder.
  */
 const portfolioItems = [
-  { title: "Projeto 1", category: "Edição Dinâmica", videoUrl: "", cover: "" },
-  { title: "Projeto 2", category: "Motion Graphics", videoUrl: "", cover: "" },
-  { title: "Projeto 3", category: "Storytelling", videoUrl: "", cover: "" },
-  { title: "Projeto 4", category: "Short-Form", videoUrl: "", cover: "" },
-  { title: "Projeto 5", category: "Edição Completa", videoUrl: "", cover: "" },
-  { title: "Projeto 6", category: "Vlog Edit", videoUrl: "", cover: "" },
+  { title: "Edit Carros", category: "Edição Dinâmica", videoUrl: "https://www.youtube.com/watch?v=U_ES5Gbi_W0", cover: "" },
+  { title: "Rematch Edit", category: "Edit Jogos", videoUrl: "https://www.youtube.com/watch?v=8QT6aUgpxCc&t=15s", cover: "" },
+  { title: "Edit Valorant", category: "Edit Jogos", videoUrl: "https://www.youtube.com/watch?v=M8B6h-q9wII", cover: "" },
+  { title: "Edit Valorant", category: "Short-Edit", videoUrl: "https://www.youtube.com/watch?v=UJ9cI5YRjQY", cover: "" },
+  { title: "Edit de CS", category: "Edição Completa", videoUrl: "https://www.youtube.com/watch?v=DZoBaW7h4L8", cover: "" },
+  //{ title: "Projeto 6", category: "Vlog Edit", videoUrl: "", cover: "" },
 ];
 
 /** Criadores/canais com quem já trabalhou. Edite os nomes livremente. */
@@ -62,18 +63,34 @@ const icons = {
    RENDERIZAÇÃO
    ========================================================================== */
 
+/** Extrai o ID de um link do YouTube (watch, youtu.be, embed ou shorts). */
+function getYouTubeId(url) {
+  if (!url) return null;
+  const match = url.match(
+    /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/
+  );
+  return match ? match[1] : null;
+}
+
+/** Retorna a URL da miniatura automática do YouTube para um link de vídeo. */
+function getYouTubeThumbnail(url) {
+  const id = getYouTubeId(url);
+  return id ? `https://img.youtube.com/vi/${id}/hqdefault.jpg` : null;
+}
+
 function renderPortfolio() {
   const grid = document.getElementById("portfolioGrid");
   grid.innerHTML = portfolioItems
     .map((item) => {
       const hasVideo = Boolean(item.videoUrl);
-      const hasCover = Boolean(item.cover);
+      const cover = item.cover || getYouTubeThumbnail(item.videoUrl);
+      const hasCover = Boolean(cover);
       const tag = hasVideo ? "a" : "div";
       const href = hasVideo
         ? ` href="${item.videoUrl}" target="_blank" rel="noopener noreferrer"`
         : "";
       const coverBg = hasCover
-        ? `<img src="${item.cover}" alt="${item.title}" loading="lazy" />`
+        ? `<img src="${cover}" alt="${item.title}" loading="lazy" />`
         : `<div class="cover-placeholder">${icons.play}</div>`;
 
       return `
